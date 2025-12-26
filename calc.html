@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+    #wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100vh
+    }
+
+    #calc {
+        border: 2px solid black;
+        padding: 10px;
+        width: fit-content;
+        height: fit-content;
+    }
+
+    #btn input {
+        width: 40px;
+        margin: 5px;
+        height: 40px;
+    }
+
+    #inp input {
+        width: 200px;
+        height: 50px;
+        text-align: right;
+        font-size: 30px;
+    }
+</style>
+
+<body>
+    <div id="wrapper">
+        <div id="calc">
+            <div id="inp">
+                <input type="text" id="tbox">
+            </div>
+            <div id="btn">
+                <input type="button" value="AC" onclick="clearAll()">
+                <input type="button" value="CE" 
+                onclick="clearEntry()">
+                <input type="button" value="-" onclick="operators('-')">
+                <input type="button" value="/" onclick="operators('/')">
+
+
+            </div>
+            <div id="btn">
+                <input type="button" value="7" onclick="numberss(7)">
+                <input type="button" value="8" onclick="numberss(8)">
+                <input type="button" value="9" onclick="numberss(9)">
+                <input type="button" value="*" onclick="operators('*')">
+
+
+            </div>
+            <div id="btn">
+                <input type="button" value="4" onclick="numberss(4)">
+                <input type="button" value="5" onclick="numberss(5)">
+                <input type="button" value="6" onclick="numberss(6)">
+                <input type="button" value="+" onclick="operators('+')">
+
+
+            </div>
+            <div id="btn">
+                <input type="button" value="1" onclick="numberss(1)">
+                <input type="button" value="2" onclick="numberss(2)">
+                <input type="button" value="3" onclick="numberss(3)">
+                <input type="button" value="=" onclick="answer()">
+
+
+            </div>
+        </div>
+    </div>
+    <script>
+
+        let tbox = document.getElementById('tbox');
+        let value1;
+        let value2;
+        function numberss(a) {
+
+            tbox.value += a
+
+
+        }
+        function operators(op) {
+            value1 = tbox.value;
+            operator = op
+            tbox.value = ''
+
+
+
+
+        }
+        console.log(value2)
+
+        // this is the function for equals to btn
+        function answer() {
+            if (operator === '+') {
+                tbox.value = parseInt(value1) + parseInt(tbox.value) }
+            else if ( operator == '-'){
+                tbox.value = parseInt(value1) - parseInt(tbox.value)
+            }else if ( operator == '*'){
+                tbox.value = parseInt(value1) * parseInt(tbox.value)
+            }else if ( operator == '/'){
+                tbox.value = parseInt(value1) / parseInt(tbox.value)
+            } 
+            
+
+        }
+
+        function clearAll(){
+            tbox.value = ''
+            value1= null
+            operator = null
+            value2 = null
+        }
+        function clearEntry(){
+            tbox.value =''
+        }
+
+    </script>
+
+</body>
+
+</html>
